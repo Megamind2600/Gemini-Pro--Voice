@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Screen Reader</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+          "imports": {
+            "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+          }
+        }
+    </script>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>AI Screen Reader</h1>
+            <p>Your personal assistant to read your screen aloud.</p>
+        </header>
+
+        <section class="main-action">
+            <button id="toggle-reading-btn" class="primary-btn" aria-label="Start Screen Reading">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#FFFFFF"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                <span>Start Screen Reading</span>
+            </button>
+        </section>
+
+        <section class="content-section">
+            <h2>Extracted Text</h2>
+            <div id="content-display" class="content-box" role="document" aria-live="polite">
+                <p class="placeholder">Text from your screen will appear here.</p>
+            </div>
+            <div id="loader" class="loader" style="display: none;"></div>
+        </section>
+
+        <footer class="controls">
+             <div class="voice-selector-container">
+                 <label for="voice-select">Voice:</label>
+                 <select id="voice-select"></select>
+             </div>
+             <div class="playback-controls">
+                 <button id="play-pause-btn" class="control-btn" title="Play" aria-label="Play">
+                     <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#FFFFFF"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M8 5v14l11-7L8 5z"/></svg>
+                     <svg id="pause-icon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#FFFFFF" style="display: none;"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                 </button>
+                 <button id="stop-btn" class="control-btn" title="Stop" aria-label="Stop">
+                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#FFFFFF"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 6h12v12H6V6z"/></svg>
+                 </button>
+             </div>
+        </footer>
+
+        <!-- Hidden elements for screen capture -->
+        <video id="screen-video" style="display: none;" playsinline></video>
+        <canvas id="screen-canvas" style="display: none;"></canvas>
+    </main>
+
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
