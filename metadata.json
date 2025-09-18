@@ -1,5 +1,7 @@
 {
   "name": "AI Screen Reader",
   "description": "An AI-powered assistant that captures your screen, extracts text using OCR, and reads it aloud.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [
+    "display-capture"
+  ]
 }

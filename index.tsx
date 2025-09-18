@@ -123,12 +123,28 @@ async function captureAndProcessFrame() {
 
     showLoader(true);
 
+    // --- FIX: Resize image to prevent payload too large error ---
+    const MAX_DIMENSION = 768;
+    const { videoWidth, videoHeight } = screenVideo;
+    let newWidth = videoWidth;
+    let newHeight = videoHeight;
+
+    if (videoWidth > MAX_DIMENSION || videoHeight > MAX_DIMENSION) {
+        if (videoWidth > videoHeight) {
+            newWidth = MAX_DIMENSION;
+            newHeight = (videoHeight * MAX_DIMENSION) / videoWidth;
+        } else {
+            newHeight = MAX_DIMENSION;
+            newWidth = (videoWidth * MAX_DIMENSION) / videoHeight;
+        }
+    }
+
     const context = screenCanvas.getContext('2d');
-    screenCanvas.width = screenVideo.videoWidth;
-    screenCanvas.height = screenVideo.videoHeight;
+    screenCanvas.width = newWidth;
+    screenCanvas.height = newHeight;
     context?.drawImage(screenVideo, 0, 0, screenCanvas.width, screenCanvas.height);
     
-    // Get image as base64 data URL
+    // Get image as base64 data URL from the resized canvas
     const base64ImageData = screenCanvas.toDataURL('image/jpeg').split(',')[1];
 
     try {
